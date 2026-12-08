@@ -1,0 +1,11 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Accepted differences between the library's CAT schema transcription (v4.2.0 r4 tables,
+# cat-im-schema-subset-4.2.0r4.json) and the official CAT IM schema file the nightly job
+# fetches (CatOfficialSchemaTest). One key per line, as the test prints it (for example
+# MENO.fieldName.required), then a reason. An unreviewed difference fails the job.
+#
+# Since 4.0.0 the transcription follows v4.2.0 r4 (cat-im-schema-subset-4.2.0r4.json). The 16
+# deltas listed against the 4.1.0 r14 transcription in 3.2 are resolved: the 11 option and
+# multi-leg quote events and the 5 retired MENQ RFQ fields are no longer in the bundled file
+# (see docs/MIGRATION_4.0.md). Compared again 2026-11-02 with the official file version 4.2.0
+# (sha256 21c6e732...cad9): no differences.

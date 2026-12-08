@@ -1,0 +1,197 @@
+<!-- 📡 Signals → https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quantfinlib</title>
+<meta name="description" content="quantfinlib: a pure-JDK Java library for quantitative finance research and risk, with a reference low-latency trading lane.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f6f8;
+    --text: #1b1f24;
+    --muted: #57606a;
+    --border: #d8dee4;
+    --link: #0b5cad;
+    --code-bg: #eef1f4;
+    --accent: #0b5cad;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1216;
+      --surface: #171b21;
+      --text: #e6e8eb;
+      --muted: #9aa4af;
+      --border: #2c333b;
+      --link: #6cb6ff;
+      --code-bg: #1e242b;
+      --accent: #6cb6ff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1216;
+    --surface: #171b21;
+    --text: #e6e8eb;
+    --muted: #9aa4af;
+    --border: #2c333b;
+    --link: #6cb6ff;
+    --code-bg: #1e242b;
+    --accent: #6cb6ff;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 8px; }
+  h1 { font-size: 2rem; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.25rem; margin: 36px 0 12px; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 1.1rem; color: var(--text); }
+  .meta { color: var(--muted); font-size: 0.95rem; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover, a:focus { text-decoration: underline; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    line-height: 1.45;
+  }
+  pre code { background: none; padding: 0; }
+  ul { padding-left: 20px; margin: 0 0 12px; }
+  li { margin: 4px 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .grid li {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .grid a { font-weight: 600; }
+  .grid span { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  @media (max-width: 640px) {
+    table, thead, tbody, tr, th, td { display: block; width: auto; }
+    thead { display: none; }
+    tr { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+    td { border: 0; padding: 0.15rem 0; }
+    td:first-child { font-weight: 600; }
+  }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>quantfinlib</h1>
+    <p class="lead">A Java library for quantitative finance research and risk, using only the
+      JDK at runtime, with a reference low-latency trading lane.</p>
+    <p class="meta">Version 4.0.0 &middot; Java 25 &middot; MIT licence &middot;
+      <a href="https://github.com/AshJha0/Quant-Finance-Library">Source on GitHub</a></p>
+  </header>
+
+  <h2>What it covers</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Area</th><th>Packages</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td>Pricing</td><td><code>pricing</code>, <code>fx</code></td><td>Black-Scholes-Merton, Black-76, Bachelier, implied volatility, Heston (COS, calibration), SABR, SVI and SSVI, Dupire local volatility, barriers, touches, Asian, quanto, vanna-volga, FX volatility surface</td></tr>
+      <tr><td>Rates and credit</td><td><code>rates</code>, <code>credit</code></td><td>Multi-curve OIS bootstrap with DV01, street-convention bonds, swaps, swaptions, caps, day counts, ISDA CDS model with holiday calendars and the swap-only ISDA rate curve, single- and multi-currency exposure simulation with foreign-currency swaps and a stochastic basis, CVA, bilateral and wrong-way CVA, Z-spread</td></tr>
+      <tr><td>Market risk</td><td><code>risk</code>, <code>volatility</code>, <code>crb</code></td><td>VaR and Acerbi-Tasche ES, filtered historical simulation, EVT, stress tests, VaR backtests, FRTB-style ES, FRTB standardised approach, SA-CCR with haircuts, factor risk model, GARCH by maximum likelihood, central risk book</td></tr>
+      <tr><td>Portfolio and research</td><td><code>optimization</code>, <code>alpha</code>, <code>backtest</code></td><td>Active-set QP optimiser, risk parity, Black-Litterman, factor IC with Newey-West errors, alpha combination and attribution, capacity curves, next-open backtests, corporate events, walk-forward, deflated Sharpe</td></tr>
+      <tr><td>Execution</td><td><code>microstructure</code>, <code>execution</code></td><td>Almgren-Chriss, impact and queue models, VWAP/TWAP/POV/IS algorithms, smart order routing</td></tr>
+      <tr><td>Trading lane (reference)</td><td><code>marketdata</code>, <code>trading</code>, <code>orderbook</code>, <code>fix</code>, <code>sbe</code>, <code>feed</code></td><td>Ring buffers, risk gate with kill switch, order state machine with cancel/replace, matching engine, call auctions, position ledger fed from gateway fills with busts and corrections, versioned limits, FIX 4.2/4.4/5.0 SP2 sessions and hot-path encoder with journal, schedules and repeating groups, SBE schema 2, ITCH 5.0</td></tr>
+      <tr><td>Controls and reporting (reference)</td><td><code>entitlements</code>, <code>regreporting</code></td><td>Deny-overrides entitlements with an audit log and a pre-trade check, MiFIR RTS 22 transaction reports with auth.016 output and ESMA rules, GLEIF, FIRDS and ISO 10383 lookups, CAT and EMIR Refit reports (not certified)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Install</h2>
+  <p>From JitPack:</p>
+<pre><code>&lt;repository&gt;
+  &lt;id&gt;jitpack.io&lt;/id&gt;
+  &lt;url&gt;https://jitpack.io&lt;/url&gt;
+&lt;/repository&gt;
+
+&lt;!-- stable tier only --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;com.github.AshJha0.Quant-Finance-Library&lt;/groupId&gt;
+  &lt;artifactId&gt;quant-finance-library&lt;/artifactId&gt;
+  &lt;version&gt;v4.0.0&lt;/version&gt;
+&lt;/dependency&gt;
+
+&lt;!-- or the trading lane, which brings the stable tier with it --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;com.github.AshJha0.Quant-Finance-Library&lt;/groupId&gt;
+  &lt;artifactId&gt;quant-finance-library-lowlatency&lt;/artifactId&gt;
+  &lt;version&gt;v4.0.0&lt;/version&gt;
+&lt;/dependency&gt;
+
+&lt;!-- optional: CSV and HTTP loaders (quant-finance-library-io), or the incubating
+     strategy DSL (quant-finance-library-research); same groupId and version --&gt;</code></pre>
+  <p>Or build from source with a JDK 25:</p>
+<pre><code>git clone https://github.com/AshJha0/Quant-Finance-Library.git
+cd Quant-Finance-Library
+./mvnw verify</code></pre>
+
+  <h2>Documentation</h2>
+  <ul class="grid">
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/GETTING_STARTED.md">Getting started</a><span>Build, first backtest, paper trading, benchmarks</span></li>
+    <li><a href="api/">API reference</a><span>Javadoc for every package</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/ARCHITECTURE.md">Architecture</a><span>Package map, data flow, design rules</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/LEARN.md">Learn</a><span>Tutorial from first principles, with exercises</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/COOKBOOK.md">Cookbook</a><span>Runnable recipes</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/DIAGRAMS.md">Diagrams</a><span>Mermaid diagrams of the main flows</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/MARKET_RISK.md">Market risk</a><span>The risk workflow mapped to classes</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/CENTRAL_RISK_BOOK.md">Central risk book</a><span>Netting, internalisation, hedging</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/ULTRA_LOW_LATENCY.md">Trading lane</a><span>Order lifecycle, risk gate, protocols, tuning</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/BENCHMARKS.md">Benchmarks</a><span>Method and results</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/STABILITY.md">Stability</a><span>Stable APIs and versioning policy</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/MIGRATION_4.0.md">Migrating to 4.0</a><span>Every 4.0 removal and move, with the dependency to add</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/MIGRATION_3.1.md">Migrating to 3.1</a><span>The 3.1 deprecations and their replacements</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/DESIGN_4.0.md">Design for 4.0</a><span>The 4.0 module split and why some packages stayed in core</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/MIGRATION_3.0.md">Migrating to 3.0</a><span>What 3.0 removes or moves, and the 2.4 replacement</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/MIGRATION_2.4.md">Migrating to 2.4</a><span>Deprecations and new opt-in behaviour in 2.4</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/MIGRATION_2.3.md">Migrating to 2.3</a><span>Removed SIMM package and the result changes in 2.3</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/MIGRATION_2.2.md">Migrating to 2.2</a><span>Two default changes and how to keep 2.1 behaviour</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/MIGRATION_2.1.md">Migrating to 2.1</a><span>New APIs and behaviour notes</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/docs/MIGRATION_2.0.md">Migrating to 2.0</a><span>Breaking changes from 1.x</span></li>
+    <li><a href="https://github.com/AshJha0/Quant-Finance-Library/blob/main/CHANGELOG.md">Changelog</a><span>Release history</span></li>
+  </ul>
+
+  <h2>Not implemented</h2>
+  <ul>
+    <li>ISDA SIMM: not included; ISDA licenses SIMM for use</li>
+    <li>FRTB SA certification; SEC-IRBA weights in the securitisation default risk charge</li>
+    <li>SA-CCR haircuts for funds (CRE22.50 fund rule)</li>
+    <li>Stochastic basis for foreign-currency swaps</li>
+    <li>Certification of the CAT and EMIR reports; MiFIR rules CON-330, CON-331 and CON-430 and the pending workflow</li>
+    <li>Live venue connectivity and certification</li>
+  </ul>
+
+  <footer>
+    quantfinlib is released under the MIT licence. The trading lane is a reference
+    implementation, not a certified trading system.
+  </footer>
+</main>
+</body>
+</html>
